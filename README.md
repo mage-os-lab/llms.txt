@@ -1,6 +1,38 @@
 # LLMs.txt for Magento 2 / Mage-OS
 
+> [!WARNING]
+> **Deprecated:** use [`mage-os/module-aeo`](https://github.com/mage-os/module-aeo) instead. It ships with
+> Mage-OS 4.0 and serves `/llms.txt`, `/llms-full.txt` and `/llms.jsonl`, built from your store's data.
+> This module gets no further updates; 0.2.2 stays installable. See [Moving to MageOS_Aeo](#moving-to-mageos_aeo).
+
 AI-powered LLMs.txt generation module for Magento 2 and Mage-OS stores. Automatically creates optimized `llms.txt` files using OpenAI to help AI systems understand your store content.
+
+## Moving to MageOS_Aeo
+
+MageOS_Aeo builds `/llms.txt` from your store's data rather than generating it with OpenAI: MageOS_Seo's
+organization record, key URLs, categories, policy pages and FAQs. It has no free-text field, so text you
+wrote or edited in this module does not carry over.
+
+1. Keep a copy of your current file: open `https://<your-store>/llms.txt` for each store view. This
+   module stores it in `llmtxt/content/generated_content`.
+2. On Mage-OS 4.0, MageOS_Aeo is already installed. On Magento Open Source or an earlier Mage-OS, install
+   it as its [README](https://github.com/mage-os/module-aeo#installation) describes. It needs PHP 8.3 or
+   later and brings in `mage-os/module-seo` 2.x.
+3. Remove this module:
+   ```bash
+   composer remove mage-os/module-llm-txt
+   bin/magento setup:upgrade
+   ```
+4. Switch `/llms.txt` on per store view under **Stores → Configuration → MageOS SEO → AI Information &
+   Crawlers → AI Discoverability (llms.txt)**, then run `bin/magento seo:rebuild -g llms` to build it
+   straight away.
+
+To add your own text to the file, a small module can implement MageOS_Aeo's
+`LlmsTxtSectionProviderInterface`. See
+[Adding content from a bridge module](https://github.com/mage-os/module-aeo/blob/main/docs/llms-txt.md#adding-content-from-a-bridge-module).
+
+Until you remove this module, it keeps answering `/llms.txt` on every store view where MageOS_Aeo's file is
+switched off. MageOS_Aeo's router runs first, so where both are switched on, its file is the one served.
 
 ## What is LLMs.txt?
 

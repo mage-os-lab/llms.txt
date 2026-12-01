@@ -3,6 +3,7 @@
     "description": "AI-powered LLMs.txt generation for Magento 2 / Mage-OS stores. Help AI systems understand your store with OpenAI-generated content.",
     "type": "magento2-module",
     "license": "MIT",
+    "abandoned": "mage-os/module-aeo",
     "keywords": ["magento2", "mage-os", "llms-txt", "ai", "openai", "seo"],
     "authors": [
         {
